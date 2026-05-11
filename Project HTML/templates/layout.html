@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Road A Eye</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+
+<body>
+
+<header id="header">
+  <div class="nav-container"> <div class="logo">ROAD <span>A</span> EYE</div>
+
+    <nav class="menu">
+      <a href="#">홈</a>
+      <a href="#">소개</a>
+      <a href="#">주요 정보</a>
+      <a href="#">설정</a>
+    </nav>
+
+    <div class="actions">
+      {% if session.get('user_name') %}
+        <a href="/monitor" class="monitor">모니터링</a>
+        <span class="user-welcome"><strong>{{ session.get('user_name') }}</strong>님</span>
+        <a href="/logout" class="logout-link">로그아웃</a>
+      {% else %}
+        <button class="login-trigger" onclick="location.href='/login'">로그인하세요</button>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+    <main class="content-wrapper">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- AI 채팅 버튼 (모든 페이지 공통) -->
+    <div id="chat-bubble" onclick="toggleChat()">
+        <span class="chat-icon">💬</span>
+        <span class="chat-text">AI에게 물어보기</span>
+    </div>
+
+    <div id="chat-window" class="hidden">
+        <div class="chat-header">
+            <strong>ROAD A EYE - AI Assistant</strong>
+            <button onclick="toggleChat()">×</button>
+        </div>
+        <div id="chat-messages">
+    <div class="msg-wrapper bot"> <!-- 이 클래스들이 있는지 확인! -->
+        <div class="bot-msg">안녕하세요! 도로 안전 관제에 대해 궁금한 점을 물어보세요.</div>
+        <span class="chat-time"></span> <!-- 여기에 시간이 들어갑니다 -->
+      </div>
+    </div>
+        <div class="chat-input-area">
+            <input type="text" id="user-input" placeholder="메시지를 입력하세요..." onkeypress="if(event.keyCode==13) sendMessage()">
+            <button onclick="sendMessage()">전송</button>
+        </div>
+    </div>
+
+</div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

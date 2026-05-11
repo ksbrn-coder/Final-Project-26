@@ -1,0 +1,134 @@
+.wrapper {
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg);
+  padding: 20px;
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-sub);
+  padding: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header a {
+  text-decoration: none; /* 밑줄 제거 */
+  color: inherit;       /* 부모 요소의 색상 상속 */
+  display: block;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputGroup label {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.inputGroup input {
+  padding: 12px 16px;
+  /* 기본적으로 다크 모드 스타일 */
+  background: #222; 
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: white;
+  transition: all 0.2s ease;
+}
+
+/* 라이트 모드일 때 입력창 스타일 변경 */
+:global([data-theme='light']) .inputGroup input {
+  background: #ffffff; /* 밝은 배경 */
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: #1a1a1a;      /* 어두운 글자색 */
+}
+
+/* 포커스 시 효과 */
+.inputGroup input:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.1);
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.rememberMe {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.findLink {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.findLink:hover {
+  color: var(--red);
+}
+
+.loginBtn {
+  margin-top: 10px;
+  padding: 14px;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.loginBtn:hover {
+  opacity: 0.9;
+}
+
+.footer {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.footer a {
+  color: var(--red);
+  font-weight: bold;
+  text-decoration: none;
+  margin-left: 8px;
+}
