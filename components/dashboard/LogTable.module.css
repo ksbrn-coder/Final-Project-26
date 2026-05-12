@@ -1,0 +1,53 @@
+.container {
+  background: var(--bg-sub);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tableHeader {
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.left { display: flex; align-items: center; gap: 10px; }
+.count { font-size: 12px; color: var(--text-muted); }
+
+.actions { display: flex; gap: 10px; }
+.searchBox {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 8px;
+}
+.searchBox input {
+  background: none; border: none; color: white; font-size: 13px; padding: 5px 0; outline: none;
+}
+
+.tableWrapper { overflow-x: auto; max-height: 300px; }
+.table { width: 100%; border-collapse: collapse; text-align: left; }
+.table th {
+  background: rgba(255,255,255,0.02);
+  padding: 12px 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.table td { padding: 12px 20px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+
+.statusBadge {
+  padding: 2px 8px; border-radius: 4px; font-size: 11px;
+}
+.미처리 { background: rgba(225, 29, 72, 0.2); color: #ff4d4d; }
+.처리완료 { background: rgba(0, 255, 0, 0.1); color: #00ff00; }
+.확인중 { background: rgba(255, 219, 77, 0.1); color: #ffdb4d; }
+
+.detailBtn {
+  background: #333; border: none; color: #fff; padding: 4px 10px; border-radius: 4px; cursor: pointer;
+}

@@ -1,0 +1,39 @@
+/* app/main/main.module.css */
+.wrapper {
+  min-height: 100vh;
+  /* 1. 배경 추가: globals.css의 변수와 함께 선형 그라데이션을 섞어 깊이감을 줍니다 */
+  background: linear-gradient(
+    135deg, 
+    var(--bg) 0%, 
+    var(--bg-sub) 100%
+  );
+}
+
+.container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.pageTitle {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.middleSection {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* CCTV를 더 크게 배치 */
+  gap: 20px;
+  min-height: 500px;
+}
+
+/* 모바일 대응 */
+@media (max-width: 1024px) {
+  .middleSection {
+    grid-template-columns: 1fr;
+  }
+}

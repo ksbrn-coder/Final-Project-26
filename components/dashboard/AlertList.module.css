@@ -1,0 +1,95 @@
+.container {
+  background: var(--bg-sub);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.header {
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.headerIcon {
+  color: var(--red);
+}
+
+.viewAll {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.listContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+/* 알림 아이템 개별 스타일 */
+.alertItem {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border-left: 4px solid transparent;
+  transition: background 0.2s;
+}
+
+.alertItem:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* 위험 등급별 색상 정의 */
+.critical { border-left-color: #ff4d4d; }
+.danger { border-left-color: #ff944d; }
+.warning { border-left-color: #ffdb4d; }
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  color: var(--red);
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.topRow, .bottomRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.type {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.time, .location {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

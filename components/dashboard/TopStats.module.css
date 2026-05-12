@@ -1,0 +1,74 @@
+.container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5개 카드를 가로로 배치 */
+  gap: 20px;
+  width: 100%;
+}
+
+.statCard {
+  background: var(--bg-sub);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-5px);
+  border-color: var(--red);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.iconWrapper {
+  color: var(--red);
+  background: rgba(225, 29, 72, 0.1);
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.trend {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 트렌드 색상 분기 */
+.up { color: #ff4d4d; }
+.neutral { color: var(--text-muted); }
+.safe { color: #00ff00; }
+
+.label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.sub {
+  font-size: 11px;
+  color: #666;
+}
+
+/* 모바일 대응 (화면이 작아지면 2줄 또는 1줄로 변경) */
+@media (max-width: 1200px) {
+  .container { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .container { grid-template-columns: repeat(2, 1fr); }
+}
