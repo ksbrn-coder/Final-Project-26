@@ -2,12 +2,13 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation"; // ✅ 1. useRouter 임포트
+import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react"; // ✅ 1. signIn 임포트
 import Header from "@/components/Header";
 import styles from "./login.module.css";
 
 export default function LoginPage() {
-  const router = useRouter(); // ✅ 2. router 인스턴스 생성
+  const router = useRouter();
   const [loginData, setLoginData] = useState({
     userId: "",
     password: "",
@@ -19,12 +20,7 @@ export default function LoginPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // 추후 백엔드 로그인 API 연결 지점
-    console.log("로그인 시도:", loginData);
-
-    // ✅ 3. 로그인 로직 성공 시 (지금은 테스트를 위해 바로 이동하게 설정)
-    // 실제 서비스에서는 if (res.ok) 같은 조건문 안에 들어갑니다.
+    console.log("일반 로그인 시도:", loginData);
     router.push("/main"); 
   };
 
@@ -41,43 +37,36 @@ export default function LoginPage() {
           </div>
 
           <form onSubmit={handleSubmit} className={styles.form}>
+            {/* ... 기존 아이디/비번 입력 필드 ... */}
             <div className={styles.inputGroup}>
               <label htmlFor="userId">아이디</label>
-              <input
-                id="userId"
-                name="userId"
-                type="text"
-                placeholder="아이디를 입력하세요"
-                onChange={handleChange}
-                required
-              />
+              <input id="userId" name="userId" type="text" placeholder="아이디를 입력하세요" onChange={handleChange} required />
             </div>
-
             <div className={styles.inputGroup}>
               <label htmlFor="password">비밀번호</label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                placeholder="비밀번호를 입력하세요"
-                onChange={handleChange}
-                required
-              />
+              <input id="password" name="password" type="password" placeholder="비밀번호를 입력하세요" onChange={handleChange} required />
             </div>
 
             <div className={styles.options}>
-              <label className={styles.rememberMe}>
-                <input type="checkbox" /> 아이디 저장
-              </label>
-              <Link href="/find-password" className={styles.findLink}>
-                비밀번호 찾기
-              </Link>
+              <label className={styles.rememberMe}><input type="checkbox" /> 아이디 저장</label>
+              <Link href="/find-password" className={styles.findLink}>비밀번호 찾기</Link>
             </div>
 
-            <button type="submit" className={styles.loginBtn}>
-              로그인
-            </button>
+            <button type="submit" className={styles.loginBtn}>로그인</button>
           </form>
+
+          {/* ✅ 2. 카카오 로그인 버튼 추가 */}
+          <div className={styles.divider}>
+            <span>또는</span>
+          </div>
+
+          <button 
+            onClick={() => signIn("kakao")} 
+            className={styles.kakaoBtn}
+            type="button" // form 제출 방지
+          >
+            카카오로 시작하기
+          </button>
 
           <div className={styles.footer}>
             관리자 계정이 없으신가요? <Link href="/register">회원가입</Link>

@@ -132,3 +132,42 @@
   text-decoration: none;
   margin-left: 8px;
 }
+
+/* 구분선 스타일 */
+.divider {
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #ddd;
+}
+.divider span {
+  padding: 0 10px;
+}
+
+/* 카카오 버튼 스타일 */
+.kakaoBtn {
+  width: 100%;
+  height: 45px;
+  background-color: #FEE500; /* 카카오 공식 노란색 */
+  color: #191919;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.kakaoBtn:hover {
+  background-color: #FADA0A;
+}
