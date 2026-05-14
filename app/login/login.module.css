@@ -151,23 +151,56 @@
   padding: 0 10px;
 }
 
-/* 카카오 버튼 스타일 */
-.kakaoBtn {
-  width: 100%;
-  height: 45px;
-  background-color: #FEE500; /* 카카오 공식 노란색 */
-  color: #191919;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 16px;
-  cursor: pointer;
+/* 버튼들을 감싸는 컨테이너 */
+.socialIcons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+/* 개별 아이콘 버튼 공통 스타일 */
+.iconBtn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%; /* 동그랗게 */
+  border: 1px solid #eee;
+  background-color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  padding: 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  overflow: hidden;
 }
 
-.kakaoBtn:hover {
-  background-color: #FADA0A;
+.iconBtn:hover {
+  transform: translateY(-3px); /* 위로 살짝 뜨는 효과 */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* 아이콘 이미지 크기 조절 */
+.iconBtn img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  
+}
+
+/* 카카오 버튼 전용 배경색을 주고 싶다면 */
+.iconBtn[aria-label="카카오 로그인"] {
+  background-color: #FEE500;
+  border: none;
+}
+
+.iconBtn[aria-label="네이버 로그인"] img {
+  width: 42px;
+  height: 42px;
+}
+
+.iconBtn[aria-label="네이버 로그인"] {
+  background-color: #00D070;
+  border: none;
 }

@@ -1,0 +1,130 @@
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    display: flex;
+    padding: 0 20px;
+    box-sizing: border-box;
+    flex-direction: column;
+    color: var(--text-primary);
+}
+
+
+.header h2 {
+    font-size: 28px;
+    /* 제목 크기도 살짝 키우면 더 시원해 보입니다 */
+    font-weight: 700;
+    margin-bottom: 12px;
+    /* '공지사항' 글자와 아래 설명 문구 사이 간격 */
+}
+
+.header p {
+    font-size: 16px;
+    color: #888;
+    margin: 0;
+    /* 기본 마진 제거 */
+    margin-bottom: 12px;
+}
+
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+}
+
+.table th {
+    padding: 15px;
+    border-bottom: 2px solid #333;
+    font-weight: 600;
+}
+
+.table td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+}
+
+.titleCell {
+    text-align: left !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lockIcon {
+    color: #999;
+}
+
+/* 답변 상태 배지 */
+.completed {
+    color: #e31e24;
+    font-weight: 600;
+}
+
+.pending {
+    color: #666;
+}
+
+/* 글쓰기 버튼 */
+.footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.writeButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #333;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+/* 글쓰기 폼 전용 */
+.writeForm {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input,
+.textarea {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.submitBtn {
+    background: #e31e24;
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.cancelBtn {
+    background: #eee;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.buttonGroup {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}

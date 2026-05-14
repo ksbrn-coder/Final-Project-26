@@ -2,6 +2,7 @@
 import { AlertList, CCTVView, LogTable, TopStats } from '@/components/dashboard';
 import styles from './main.module.css';
 
+
 export default function MainPage() {
   return (
     <div className={styles.wrapper}>

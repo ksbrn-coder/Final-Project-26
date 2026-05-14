@@ -182,7 +182,7 @@ html {
   right: 0;        /* 👈 버튼의 오른쪽 끝에 맞춤 */
   width: max-content; /* 👈 글자 길이에 맞게 너비 자동 조절 */
   min-width: 180px;
-  background: var(--bg-sub);
+  background: rgba(var(--bg-sub-rgb), 0.85);
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 10px 0;

@@ -3,6 +3,7 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+.env.local
 .env
 node_modules/
 __pycache__/

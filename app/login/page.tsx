@@ -3,9 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react"; // ✅ 1. signIn 임포트
+import { signIn } from "next-auth/react"; // NextAuth 사용
 import Header from "@/components/Header";
 import styles from "./login.module.css";
+
+
 
 export default function LoginPage() {
   const router = useRouter();
@@ -18,10 +20,20 @@ export default function LoginPage() {
     setLoginData({ ...loginData, [e.target.name]: e.target.value });
   };
 
+  // 일반 로그인 처리
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log("일반 로그인 시도:", loginData);
-    router.push("/main"); 
+    router.push("/main");
+  };
+
+  // ✅ [수정] 구글/카카오 로그인 로직 통일
+  // 이제 복잡한 URL 생성 로직이 필요 없습니다. 에러도 자연스럽게 사라집니다.
+  const handleSocialLogin = (provider: "google" | "kakao" | "naver") => {
+    signIn(provider, {
+      callbackUrl: "/main", // 로그인 성공 후 이동할 페이지
+      redirect: true
+    });
   };
 
   return (
@@ -55,18 +67,38 @@ export default function LoginPage() {
             <button type="submit" className={styles.loginBtn}>로그인</button>
           </form>
 
-          {/* ✅ 2. 카카오 로그인 버튼 추가 */}
-          <div className={styles.divider}>
-            <span>또는</span>
-          </div>
+          <div className={styles.divider}><span>또는</span></div>
 
-          <button 
-            onClick={() => signIn("kakao")} 
-            className={styles.kakaoBtn}
-            type="button" // form 제출 방지
-          >
-            카카오로 시작하기
-          </button>
+          <div className={styles.socialIcons}>
+            {/* 카카오 아이콘 버튼 */}
+            <button
+              onClick={() => handleSocialLogin("kakao")}
+              className={styles.iconBtn}
+              type="button"
+              aria-label="카카오 로그인"
+            >
+              <img src="/kakao-icon.png" alt="Kakao" />
+            </button>
+
+            {/* 네이버 추가 */}
+            <button 
+            onClick={() => handleSocialLogin("naver")} 
+            className={styles.iconBtn}
+            type="button"
+            aria-label="네이버 로그인">
+              <img src="/naver-icon.jpg" alt="Naver" />
+            </button>
+
+            {/* 구글 아이콘 버튼 */}
+            <button
+              onClick={() => handleSocialLogin("google")}
+              className={styles.iconBtn}
+              type="button"
+              aria-label="구글 로그인"
+            >
+              <img src="/google-icon.png" alt="Google" />
+            </button>
+          </div>
 
           <div className={styles.footer}>
             관리자 계정이 없으신가요? <Link href="/register">회원가입</Link>
